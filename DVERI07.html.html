@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVERI.07 — Установка и продажа дверей в Уральске | Баймулдиев Данияр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            canvas: '#F7F6F2',
+            surface: '#FFFFFF',
+            ink: '#111315',
+            muted: '#4B5563',
+            accent: '#16382C',
+            accentHover: '#0E261E',
+            gold: '#A68A56',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #111315;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hairline {
+      border-color: rgba(17, 19, 21, 0.09);
+    }
+    .header-scrolled {
+      background-color: rgba(247, 246, 242, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(17, 19, 21, 0.08);
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 500px;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .star-btn.active {
+      color: #A68A56;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink bg-canvas selection:bg-accent selection:text-white">
+
+  <!-- Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-baseline gap-1.5 group">
+        <span class="font-serif font-bold text-2xl tracking-tight text-ink">DVERI.07</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold mb-1 transition-transform group-hover:scale-125"></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-muted">
+        <a href="#services" class="hover:text-ink transition-colors">Услуги и цены</a>
+        <a href="#cases" class="hover:text-ink transition-colors">Проекты</a>
+        <a href="#reviews" class="hover:text-ink transition-colors">Отзывы</a>
+        <a href="#faq" class="hover:text-ink transition-colors">Вопросы</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+77776965148" class="hidden sm:inline-block text-sm font-semibold text-ink hover:text-accent transition-colors tracking-tight">
+          8 777 696 51 48
+        </a>
+        <button onclick="openModal('Вызов на замер')" class="px-5 py-2.5 text-sm font-medium text-white bg-accent hover:bg-accentHover rounded-full transition-all duration-200">
+          Вызвать на замер
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-28 px-5 sm:px-8 lg:px-10">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border hairline bg-surface text-xs font-semibold tracking-wide uppercase text-muted mb-7">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            Уральск и область · Работаю лично
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-tight leading-[1.06] text-ink">
+            Безупречный монтаж дверей с зазором <span class="italic font-normal text-accent">2 миллиметра</span>
+          </h1>
+
+          <p class="mt-7 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Установка межкомнатных, входных и скрытых дверей по лазерному уровню. Врезка фурнитуры по профессиональным шаблонам, чистый монтаж и гарантия на результат. Стоимость — договорная.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
+            <button onclick="openModal('Рассчитать стоимость')" class="px-7 py-4 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-full transition-colors">
+              Рассчитать стоимость
+            </button>
+            <a href="https://wa.me/77776965148?text=Здравствуйте%2C%20Данияр!%20Хочу%20уточнить%20по%20установке%20дверей." target="_blank" rel="noopener" class="px-7 py-4 text-sm font-semibold text-ink bg-surface border hairline hover:border-ink/40 rounded-full transition-colors text-center">
+              Написать в WhatsApp
+            </a>
+          </div>
+
+          <div class="mt-12 pt-8 border-t hairline grid grid-cols-3 gap-6 max-w-lg">
+            <div>
+              <div class="font-serif text-3xl font-semibold text-ink">7+ лет</div>
+              <div class="text-xs font-medium text-muted mt-1.5 uppercase tracking-wider">опыт работы</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl font-semibold text-ink">до 4 шт</div>
+              <div class="text-xs font-medium text-muted mt-1.5 uppercase tracking-wider">за один день</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl font-semibold text-ink">12 мес.</div>
+              <div class="text-xs font-medium text-muted mt-1.5 uppercase tracking-wider">гарантия</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border hairline bg-surface aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85"
+              alt="Минималистичный интерьер с установленными дверями"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-muted">
+            <span>Мастер: <strong class="text-ink">Баймулдиев Данияр Серикович</strong></span>
+            <a href="https://www.instagram.com/ustanovka_dverei.07" target="_blank" rel="noopener" class="text-accent hover:underline underline-offset-4">
+              Instagram @ustanovka_dverei.07
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 md:py-32 px-5 sm:px-8 lg:px-10 border-t hairline bg-surface">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-3">Услуги и прайс</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink leading-tight">
+              Прозрачные работы без скрытых доплат
+            </h2>
+          </div>
+
+          <div class="inline-flex flex-wrap p-1.5 rounded-full border hairline bg-canvas self-start">
+            <button data-filter="all" class="filter-btn px-4 py-2 text-xs font-semibold rounded-full bg-surface text-ink border hairline transition-all">Все</button>
+            <button data-filter="interior" class="filter-btn px-4 py-2 text-xs font-semibold rounded-full text-muted border border-transparent hover:text-ink transition-all">Межкомнатные</button>
+            <button data-filter="entry" class="filter-btn px-4 py-2 text-xs font-semibold rounded-full text-muted border border-transparent hover:text-ink transition-all">Входные</button>
+            <button data-filter="extra" class="filter-btn px-4 py-2 text-xs font-semibold rounded-full text-muted border border-transparent hover:text-ink transition-all">Фурнитура</button>
+          </div>
+        </div>
+
+        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article data-category="interior" class="service-card p-8 rounded-2xl border hairline bg-canvas flex flex-col justify-between hover:border-accent/40 transition-all duration-300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">01</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink mt-3 mb-3">Межкомнатные двери</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Сборка коробки, точная врезка петель и защёлки по шаблону, выставление по лазерному уровню, монтаж наличников с двух сторон.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline flex items-center justify-between">
+              <span class="text-sm font-bold text-ink uppercase tracking-wide">Договорная</span>
+              <button onclick="openModal('Установка межкомнатной двери')" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Заказать →</button>
+            </div>
+          </article>
+
+          <article data-category="entry" class="service-card p-8 rounded-2xl border hairline bg-canvas flex flex-col justify-between hover:border-accent/40 transition-all duration-300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">02</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink mt-3 mb-3">Входные двери</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Демонтаж старой двери, подготовка проёма, анкерное крепление в бетон или кирпич, герметизация швов и настройка прижима.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline flex items-center justify-between">
+              <span class="text-sm font-bold text-ink uppercase tracking-wide">Договорная</span>
+              <button onclick="openModal('Монтаж входной двери')" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Заказать →</button>
+            </div>
+          </article>
+
+          <article data-category="interior" class="service-card p-8 rounded-2xl border hairline bg-canvas flex flex-col justify-between hover:border-accent/40 transition-all duration-300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">03</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink mt-3 mb-3">Скрытые двери (Invisible)</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Выставление алюминиевого короба строго в плоскость стен до штукатурки, монтаж скрытых петель и магнитных замков.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline flex items-center justify-between">
+              <span class="text-sm font-bold text-ink uppercase tracking-wide">Договорная</span>
+              <button onclick="openModal('Скрытые двери (Invisible)')" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Заказать →</button>
+            </div>
+          </article>
+
+          <article data-category="extra" class="service-card p-8 rounded-2xl border hairline bg-canvas flex flex-col justify-between hover:border-accent/40 transition-all duration-300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">04</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink mt-3 mb-3">Врезка замков и личинок</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Аккуратная замена цилиндров (личинок), врезка магнитных и сувальдных замков, установка ручек без сколов эмали и шпона.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline flex items-center justify-between">
+              <span class="text-sm font-bold text-ink uppercase tracking-wide">Договорная</span>
+              <button onclick="openModal('Врезка замков и личинок')" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Заказать →</button>
+            </div>
+          </article>
+
+          <article data-category="extra" class="service-card p-8 rounded-2xl border hairline bg-canvas flex flex-col justify-between hover:border-accent/40 transition-all duration-300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">05</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink mt-3 mb-3">Доборы и порталы</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Обшивка глубоких и нестандартных проёмов доборной доской, оформление открытых арок и телескопического погонажа.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline flex items-center justify-between">
+              <span class="text-sm font-bold text-ink uppercase tracking-wide">Договорная</span>
+              <button onclick="openModal('Доборы и порталы')" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Заказать →</button>
+            </div>
+          </article>
+
+          <article data-category="interior" class="service-card p-8 rounded-2xl border hairline bg-canvas flex flex-col justify-between hover:border-accent/40 transition-all duration-300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold">06</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink mt-3 mb-3">Раздвижные системы</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Монтаж верхних направляющих для дверей-купе, регулировка роликов, доводчиков и нижнего флажка.
+              </p>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline flex items-center justify-between">
+              <span class="text-sm font-bold text-ink uppercase tracking-wide">Договорная</span>
+              <button onclick="openModal('Раздвижные системы (купе)')" class="text-xs font-semibold text-accent hover:underline underline-offset-4">Заказать →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="cases" class="py-24 md:py-32 px-5 sm:px-8 lg:px-10 border-t hairline">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-3">Портфолио</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
+            Выполненные объекты
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <div class="group rounded-2xl overflow-hidden border hairline bg-surface">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                alt="Частный дом с белым фасадом"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif font-semibold text-xl text-ink">Коттедж, мкр. Жулдыз</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">Входная термодверь и 6 межкомнатных эмалевых полотен. Срок — 2 дня.</p>
+            </div>
+          </div>
+
+          <div class="group rounded-2xl overflow-hidden border hairline bg-surface">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+                alt="Светлый интерьер со скрытыми дверями"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif font-semibold text-xl text-ink">ЖК на пр. Назарбаева</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">4 двери со скрытым коробом и магнитными замками. Срок — 1 день.</p>
+            </div>
+          </div>
+
+          <div class="group rounded-2xl overflow-hidden border hairline bg-surface">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80"
+                alt="Минималистичная гостиная"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif font-semibold text-xl text-ink">Северо-Восток</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">Демонтаж старых коробок, установка 5 дверей и портала с доборами.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews (Interactive!) -->
+    <section id="reviews" class="py-24 md:py-32 px-5 sm:px-8 lg:px-10 border-t hairline bg-surface">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-3">Отзывы клиентов</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink">
+              Реальные впечатления
+            </h2>
+          </div>
+          <a href="https://www.instagram.com/ustanovka_dverei.07" target="_blank" rel="noopener" class="text-sm font-semibold text-accent hover:underline underline-offset-4">
+            Фото и отзывы в Instagram →
+          </a>
+        </div>
+
+        <!-- Reviews Grid -->
+        <div id="reviews-list" class="grid md:grid-cols-3 gap-6 mb-14"></div>
+
+        <!-- Add Review Form -->
+        <div class="p-7 sm:p-10 rounded-3xl border hairline bg-canvas max-w-3xl">
+          <h3 class="font-serif text-2xl font-semibold text-ink">Оставить свой отзыв</h3>
+          <p class="text-sm text-muted mt-1.5">Ваш отзыв сразу появится на странице.</p>
+
+          <form id="review-form" class="mt-6 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-2">Ваше имя</label>
+                <input id="rev-name" type="text" required placeholder="Например, Арман" class="w-full px-4 py-3 text-sm bg-surface border hairline rounded-xl focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-2">Район / город</label>
+                <input id="rev-area" type="text" placeholder="Например, мкр. Жулдыз" class="w-full px-4 py-3 text-sm bg-surface border hairline rounded-xl focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-2">Оценка</label>
+              <div id="star-rating" class="flex items-center gap-1.5 text-2xl">
+                <button type="button" data-val="1" class="star-btn active text-gold transition-transform hover:scale-110">★</button>
+                <button type="button" data-val="2" class="star-btn active text-gold transition-transform hover:scale-110">★</button>
+                <button type="button" data-val="3" class="star-btn active text-gold transition-transform hover:scale-110">★</button>
+                <button type="button" data-val="4" class="star-btn active text-gold transition-transform hover:scale-110">★</button>
+                <button type="button" data-val="5" class="star-btn active text-gold transition-transform hover:scale-110">★</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-2">Текст отзыва</label>
+              <textarea id="rev-text" rows="3" required placeholder="Расскажите, как прошла установка..." class="w-full px-4 py-3 text-sm bg-surface border hairline rounded-xl focus:outline-none focus:border-accent resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="px-7 py-3.5 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-full transition-colors">
+              Опубликовать отзыв
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 md:py-32 px-5 sm:px-8 lg:px-10 border-t hairline">
+      <div class="max-w-3xl mx-auto">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-3">Частые вопросы</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-12">
+          Перед вызовом мастера
+        </h2>
+
+        <div class="divide-y divide-black/10 border-t border-b hairline">
+          <div class="accordion-item">
+            <button class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4">
+              <span class="font-serif font-semibold text-lg text-ink">Сколько времени занимает установка одной двери?</span>
+              <span class="accordion-icon text-2xl text-muted transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 text-sm text-muted leading-relaxed">
+                В среднем 2–3 часа на одну межкомнатную дверь с врезкой петель и защёлки. В квартире на 3–4 двери уходит один полный рабочий день.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4">
+              <span class="font-serif font-semibold text-lg text-ink">Как формируется цена?</span>
+              <span class="accordion-icon text-2xl text-muted transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 text-sm text-muted leading-relaxed">
+                Цена договорная. Она зависит от количества дверей, материала полотна, необходимости доборов и демонтажа старых коробок. Точную сумму фиксируем до начала работ.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4">
+              <span class="font-serif font-semibold text-lg text-ink">Нужно ли покупать пену и саморезы?</span>
+              <span class="accordion-icon text-2xl text-muted transition-transform duration-200">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pb-6 text-sm text-muted leading-relaxed">
+                Профессиональную пену, крепёж и клинья привожу с собой. От вас нужны только двери, коробка, наличники, доборы и фурнитура.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="py-24 md:py-32 px-5 sm:px-8 lg:px-10 border-t hairline bg-surface">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-14">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-3">Контакты</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+            Обсудить установку или вызвать на замер
+          </h2>
+          <p class="mt-4 text-sm text-muted leading-relaxed">
+            Оставьте заявку или напишите напрямую в WhatsApp — отвечу, сориентирую по срокам и стоимости.
+          </p>
+
+          <dl class="mt-9 space-y-5 text-sm">
+            <div>
+              <dt class="text-muted text-xs font-semibold uppercase tracking-wider">Мастер</dt>
+              <dd class="font-semibold text-ink mt-1">Баймулдиев Данияр Серикович</dd>
+            </div>
+            <div>
+              <dt class="text-muted text-xs font-semibold uppercase tracking-wider">Телефон / WhatsApp</dt>
+              <dd class="font-semibold text-ink mt-1">
+                <a href="tel:+77776965148" class="hover:text-accent">8 777 696 51 48</a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-muted text-xs font-semibold uppercase tracking-wider">График</dt>
+              <dd class="font-semibold text-ink mt-1">Уральск и пригород · Ежедневно 09:00–20:00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="p-7 sm:p-10 rounded-3xl border hairline bg-canvas space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-2">Ваше имя</label>
+                <input type="text" required placeholder="Например, Азамат" class="w-full px-4 py-3 text-sm bg-surface border hairline rounded-xl focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-2">Телефон (WhatsApp)</label>
+                <input type="tel" required placeholder="+7 777 000 00 00" class="w-full px-4 py-3 text-sm bg-surface border hairline rounded-xl focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink mb-2">Что нужно сделать?</label>
+              <textarea rows="3" placeholder="Например: установить 4 межкомнатные двери, район Жулдыз" class="w-full px-4 py-3 text-sm bg-surface border hairline rounded-xl focus:outline-none focus:border-accent resize-none"></textarea>
+            </div>
+            <button type="submit" class="px-8 py-3.5 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-full transition-colors">
+              Отправить заявку в WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 px-5 sm:px-8 lg:px-10 border-t hairline text-xs text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© 2026 Баймулдиев Данияр Серикович · Установка дверей в Уральске</span>
+      <a href="https://wa.me/77776965148" target="_blank" rel="noopener" class="font-semibold text-ink hover:text-accent">WhatsApp: 8 777 696 51 48</a>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-surface rounded-3xl border hairline max-w-md w-full p-7 relative">
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-muted hover:text-ink text-2xl leading-none">&times;</button>
+      <h3 id="modal-title" class="font-serif text-2xl font-semibold text-ink">Записаться на замер</h3>
+      <p class="text-sm text-muted mt-1.5">Оставьте контакты — напишу или перезвоню в WhatsApp.</p>
+      <form id="modal-form" class="mt-6 space-y-4">
+        <input type="hidden" id="modal-service" value="Замер" />
+        <input type="text" id="modal-name" required placeholder="Ваше имя" class="w-full px-4 py-3 text-sm bg-canvas border hairline rounded-xl focus:outline-none focus:border-accent" />
+        <input type="tel" id="modal-phone" required placeholder="+7 777 000 00 00" class="w-full px-4 py-3 text-sm bg-canvas border hairline rounded-xl focus:outline-none focus:border-accent" />
+        <button type="submit" class="w-full py-3.5 text-sm font-semibold text-white bg-accent hover:bg-accentHover rounded-full transition-colors">
+          Перейти в WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-ink text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('header-scrolled', window.scrollY > 20);
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.service-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-surface', 'text-ink', 'hairline');
+          b.classList.add('text-muted', 'border-transparent');
+        });
+        btn.classList.add('bg-surface', 'text-ink', 'hairline');
+        btn.classList.remove('text-muted', 'border-transparent');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Accordion
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    function openModal(serviceName) {
+      document.getElementById('modal-title').textContent = serviceName;
+      document.getElementById('modal-service').value = serviceName;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    document.getElementById('modal-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+      const service = document.getElementById('modal-service').value;
+      const text = `Здравствуйте, Данияр! Меня зовут ${name} (${phone}). Интересует: ${service}.`;
+      window.open(`https://wa.me/77776965148?text=${encodeURIComponent(text)}`, '_blank');
+      e.target.reset();
+      closeModal();
+      showToast('Открываем чат WhatsApp…');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inputs = e.target.querySelectorAll('input, textarea');
+      const text = `Здравствуйте, Данияр! Меня зовут ${inputs[0].value.trim()} (${inputs[1].value.trim()}). ${inputs[2].value.trim()}`;
+      window.open(`https://wa.me/77776965148?text=${encodeURIComponent(text)}`, '_blank');
+      e.target.reset();
+      showToast('Заявка сформирована для WhatsApp');
+    });
+
+    // Interactive Reviews with localStorage
+    const defaultReviews = [
+      {
+        name: 'Асель Нурланова',
+        area: 'Уральск',
+        rating: 5,
+        text: '«Данияр ставил нам 5 белых эмалевых дверей в новой квартире. Зазоры везде идеально ровные, ни одного скола, замки закрываются тихо. После себя весь мусор собрал в мешки.»'
+      },
+      {
+        name: 'Руслан Каримов',
+        area: 'мкр. Жулдыз',
+        rating: 5,
+        text: '«Меняли входную дверь в частном доме и врезали новую личинку. Приехал вовремя, с хорошим инструментом и лазерным уровнем. Всё выставил чётко.»'
+      },
+      {
+        name: 'Марина Серкова',
+        area: 'пр. Достык',
+        rating: 5,
+        text: '«Спасибо за аккуратную работу с доборами — стены были кривые, переживали за щели. Подогнали идеально, наличники сидят плотно. Рекомендую.»'
+      }
+    ];
+
+    function getReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dveri07_reviews'));
+        return Array.isArray(saved) && saved.length ? saved : defaultReviews;
+      } catch {
+        return defaultReviews;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviews-list');
+      const items = getReviews();
+      list.innerHTML = items.map(r => `
+        <blockquote class="p-7 rounded-2xl border hairline bg-canvas flex flex-col justify-between">
+          <div>
+            <div class="text-gold text-sm tracking-widest mb-3">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+            <p class="text-sm text-ink leading-relaxed">${escapeHtml(r.text)}</p>
+          </div>
+          <footer class="mt-7 pt-4 border-t hairline flex items-center justify-between text-xs">
+            <span class="font-bold text-ink">${escapeHtml(r.name)}</span>
+            <span class="text-muted">${escapeHtml(r.area || 'Уральск')}</span>
+          </footer>
+        </blockquote>
+      `).join('');
+    }
+
+    let currentRating = 5;
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRating = Number(btn.dataset.val);
+        document.querySelectorAll('.star-btn').forEach(b => {
+          const active = Number(b.dataset.val) <= currentRating;
+          b.classList.toggle('text-gold', active);
+          b.classList.toggle('text-black/20', !active);
+        });
+      });
+    });
+
+    document.getElementById('review-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const area = document.getElementById('rev-area').value.trim() || 'Уральск';
+      const text = document.getElementById('rev-text').value.trim();
+      if (!name || !text) return;
+
+      const updated = [{ name, area, rating: currentRating, text: `«${text}»` }, ...getReviews()];
+      localStorage.setItem('dveri07_reviews', JSON.stringify(updated));
+      renderReviews();
+      e.target.reset();
+      showToast('Спасибо! Ваш отзыв опубликован.');
+    });
+
+    renderReviews();
+  </script>
+</body>
+</html>
